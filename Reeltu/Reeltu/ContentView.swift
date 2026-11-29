@@ -11,7 +11,7 @@ struct BookmarkItem: Identifiable, Codable, Equatable {
 @MainActor
 final class CinemaWebViewModel: NSObject, ObservableObject, WKNavigationDelegate, WKUIDelegate {
     @Published var currentURL: String = ""
-    @Published var pageTitle: String = "Reeltu"
+    @Published var pageTitle: String = "Arifview"
     @Published var isLoading: Bool = false
     @Published var canGoBack: Bool = false
     @Published var canGoForward: Bool = false
