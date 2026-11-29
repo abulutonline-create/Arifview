@@ -335,7 +335,7 @@ struct ContentView: View {
                 }
                 .padding()
             }
-            .navigationTitle("Reeltu")
+            .navigationTitle("Arifview")
         }
     }
     
