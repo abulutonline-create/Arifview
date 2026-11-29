@@ -1,4 +1,4 @@
-name: Reeltu
+name: Arifview
 options:
   bundleIdPrefix: com.arifview
   deploymentTarget:
@@ -9,16 +9,17 @@ settings:
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
 targets:
-  Reeltu:
+  Arifview:
     type: application
     platform: iOS
     sources:
-      - path: Reeltu
+      - path: Arifview
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.arifview.player
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: "Arifview"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
