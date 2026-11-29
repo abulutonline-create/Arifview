@@ -1,4 +1,4 @@
-name: Build Reeltu IPA
+name: Build Arifview IPA
 
 on:
   workflow_dispatch:
@@ -13,6 +13,12 @@ jobs:
       - name: Depoyu Indir
         uses: actions/checkout@v4
 
+      - name: Klasor Adini Duzenle
+        run: |
+          if [ -d "Reeltu" ] && [ ! -d "Arifview" ]; then
+            mv Reeltu Arifview
+          fi
+
       - name: XcodeGen Kur
         run: brew install xcodegen
 
@@ -22,8 +28,8 @@ jobs:
       - name: Uygulamayi Derle
         run: |
           xcodebuild \
-            -project Reeltu.xcodeproj \
-            -scheme Reeltu \
+            -project Arifview.xcodeproj \
+            -scheme Arifview \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
@@ -35,11 +41,11 @@ jobs:
       - name: IPA Dosyasi Paketle
         run: |
           mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/Reeltu.app Payload/
-          zip -r Reeltu.ipa Payload
+          cp -r build/Build/Products/Release-iphoneos/Arifview.app Payload/
+          zip -r Arifview.ipa Payload
 
       - name: IPA Dosyasini Yukle
         uses: actions/upload-artifact@v4
         with:
-          name: Reeltu-iOS
-          path: Reeltu.ipa
+          name: Arifview-iOS
+          path: Arifview.ipa
